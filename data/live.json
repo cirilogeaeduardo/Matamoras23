@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798819291,
+  "updatedAt": 1798819512,
   "club": {
     "name": "Matamoras23",
     "clubId": 384498,
@@ -637,10 +637,284 @@
           "nota": 7.4
         }
       ]
+    },
+    {
+      "id": "298024206320202",
+      "timestamp": 1798726215,
+      "type": "leagueMatch",
+      "rival": "THESIR WORLD",
+      "gf": 1,
+      "gc": 2,
+      "mvp": "",
+      "pl": [
+        {
+          "n": "Spidermarietehm",
+          "goles": 0,
+          "asist": 1,
+          "nota": 6.6
+        },
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.9
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 8.7
+        }
+      ]
+    },
+    {
+      "id": "297962248020235",
+      "timestamp": 1798725185,
+      "type": "leagueMatch",
+      "rival": "les 3 c",
+      "gf": 4,
+      "gc": 2,
+      "mvp": "Spidermarietehm",
+      "pl": [
+        {
+          "n": "Spidermarietehm",
+          "goles": 2,
+          "asist": 2,
+          "nota": 9.9
+        },
+        {
+          "n": "prorubenescu",
+          "goles": 2,
+          "asist": 1,
+          "nota": 9.3
+        },
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 0,
+          "nota": 7.1
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 8.7
+        }
+      ]
+    },
+    {
+      "id": "297616938540372",
+      "timestamp": 1798723970,
+      "type": "leagueMatch",
+      "rival": "mameluc0sfc",
+      "gf": 2,
+      "gc": 2,
+      "mvp": "",
+      "pl": [
+        {
+          "n": "Spidermarietehm",
+          "goles": 1,
+          "asist": 1,
+          "nota": 7.4
+        },
+        {
+          "n": "prorubenescu",
+          "goles": 1,
+          "asist": 0,
+          "nota": 7.2
+        },
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 1,
+          "nota": 7.8
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 7.9
+        }
+      ]
+    },
+    {
+      "id": "297856381280092",
+      "timestamp": 1798722980,
+      "type": "leagueMatch",
+      "rival": "Les PST5",
+      "gf": 3,
+      "gc": 0,
+      "mvp": "ECGML730",
+      "pl": [
+        {
+          "n": "ECGML730",
+          "goles": 1,
+          "asist": 0,
+          "nota": 7.6
+        },
+        {
+          "n": "prorubenescu",
+          "goles": 1,
+          "asist": 0,
+          "nota": 7.1
+        },
+        {
+          "n": "Spidermarietehm",
+          "goles": 0,
+          "asist": 1,
+          "nota": 7.2
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.6
+        }
+      ]
+    },
+    {
+      "id": "297896221730282",
+      "timestamp": 1798722615,
+      "type": "leagueMatch",
+      "rival": "Fc Troubadours",
+      "gf": 6,
+      "gc": 3,
+      "mvp": "Spidermarietehm",
+      "pl": [
+        {
+          "n": "prorubenescu",
+          "goles": 1,
+          "asist": 5,
+          "nota": 9.6
+        },
+        {
+          "n": "Spidermarietehm",
+          "goles": 3,
+          "asist": 1,
+          "nota": 10.0
+        },
+        {
+          "n": "ECGML730",
+          "goles": 2,
+          "asist": 0,
+          "nota": 9.1
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 7.6
+        }
+      ]
+    },
+    {
+      "id": "297704581960034",
+      "timestamp": 1798721422,
+      "type": "leagueMatch",
+      "rival": "urbanfivefc",
+      "gf": 4,
+      "gc": 0,
+      "mvp": "prorubenescu",
+      "pl": [
+        {
+          "n": "prorubenescu",
+          "goles": 2,
+          "asist": 1,
+          "nota": 9.5
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 1,
+          "nota": 9.3
+        },
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.5
+        },
+        {
+          "n": "Spidermarietehm",
+          "goles": 0,
+          "asist": 0,
+          "nota": 7.7
+        }
+      ]
+    },
+    {
+      "id": "297626701060475",
+      "timestamp": 1798720154,
+      "type": "leagueMatch",
+      "rival": "Elite Talents",
+      "gf": 3,
+      "gc": 0,
+      "mvp": "Spidermarietehm",
+      "pl": [
+        {
+          "n": "Spidermarietehm",
+          "goles": 2,
+          "asist": 1,
+          "nota": 9.8
+        },
+        {
+          "n": "prorubenescu",
+          "goles": 1,
+          "asist": 1,
+          "nota": 8.4
+        },
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.2
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.8
+        }
+      ]
+    },
+    {
+      "id": "297514827470167",
+      "timestamp": 1798719764,
+      "type": "leagueMatch",
+      "rival": "Turksport48",
+      "gf": 0,
+      "gc": 4,
+      "mvp": "",
+      "pl": [
+        {
+          "n": "ECGML730",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.8
+        },
+        {
+          "n": "prorubenescu",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.2
+        },
+        {
+          "n": "Spidermarietehm",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.2
+        },
+        {
+          "n": "ganchico",
+          "goles": 0,
+          "asist": 0,
+          "nota": 6.7
+        }
+      ]
     }
   ],
   "sync": {
-    "received": 2,
-    "stored": 2
+    "received": 10,
+    "stored": 10
   }
 }
