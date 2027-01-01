@@ -87,6 +87,17 @@ def main():
                 normalized = normalize_match(row, kind)
                 if normalized: incoming.append(normalized)
 
+    # La web ya incluía estos diez partidos importados manualmente. En la primera
+    # sincronización evitamos volver a añadirlos si EA aún los devuelve.
+    if not old.get("updatedAt"):
+        imported = {
+            ("thesir world", 1, 2), ("les 3 c", 4, 2), ("mameluc0sfc", 2, 2),
+            ("les pst5", 3, 0), ("fc troubadours", 6, 3), ("urbanfivefc", 4, 0),
+            ("elite talents", 3, 0), ("turksport48", 0, 4), ("fc perrine", 1, 5),
+            ("les avengerss", 6, 2),
+        }
+        incoming = [m for m in incoming if (m["rival"].strip().lower(), m["gf"], m["gc"]) not in imported]
+
     history = {str(m.get("id")): m for m in old.get("matches", []) if m.get("id")}
     for match in incoming:
         history[match["id"]] = match
