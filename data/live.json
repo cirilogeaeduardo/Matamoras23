@@ -1,0 +1,12 @@
+{
+  "updatedAt": null,
+  "club": null,
+  "clubStats": null,
+  "currentMembers": null,
+  "careerMembers": null,
+  "matches": [],
+  "sync": {
+    "received": 0,
+    "stored": 0
+  }
+}
