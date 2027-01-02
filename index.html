@@ -15,6 +15,39 @@
 @media(max-width:500px){.zone-list{grid-template-columns:1fr}}
 
 .home-shop{min-height:0}.home-shop-visual{height:280px}}
+
+/* Ajustes específicos para Comparador y Tienda en móvil */
+.compare-selectors{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px;margin:18px 0 22px}
+.compare-selectors label{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--y);font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.5px}
+.compare-selectors select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.compare-versus{align-self:center;color:#777;font:900 1.15rem 'Barlow Condensed',sans-serif;padding:0 3px}
+.compare-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #292929;border-radius:5px;background:#0d0d0d}
+.compare-table-wrap table{min-width:440px;margin:0}
+.compare-table-wrap th,.compare-table-wrap td{white-space:nowrap}
+.shop-grid{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr)}
+.shop-product{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(12px,2vw,24px)!important;overflow:hidden}
+.shop-product>*{min-width:0}
+.shop-product .shirt-art{min-width:0;width:100%;height:auto;min-height:0;aspect-ratio:3/4;margin:0;align-items:end}
+.shop-product .shirt-art svg{display:block;width:100%;height:100%;max-height:470px;max-width:290px;object-fit:contain}
+.shop-product .demo-btn{max-width:100%;white-space:normal}
+@media(max-width:700px){
+ .compare-selectors{grid-template-columns:minmax(0,1fr);gap:10px}
+ .compare-versus{text-align:center;padding:0}
+ .compare-table-wrap table{min-width:410px}
+ .shop-product{grid-template-columns:minmax(0,1fr)!important;padding:12px!important;gap:15px!important}
+ .shop-product .shirt-art{width:100%;max-height:390px;aspect-ratio:4/5}
+ .shop-product .shirt-art svg{height:100%;width:100%;max-height:370px}
+ .shop-product>div:last-child{text-align:left}
+ .shop-product>div:last-child h2{font-size:1.55rem}
+ .shop-product .price{font-size:2.35rem}
+ .shop-product .demo-btn{width:100%;padding:14px}
+ .shop-product .demo-note{line-height:1.5}
+}
+@media(max-width:380px){
+ .shop-product{padding:9px!important}
+ .shop-product .shirt-art{max-height:330px}
+ .compare-table-wrap table{min-width:390px}
+}
 </style><title>Matamoras23 FC</title>
 <meta name="description" content="Web oficial de Matamoras23 FC. Partidos, plantilla, clasificaciones, estadísticas y récords.">
 <meta property="og:type" content="website">
@@ -224,7 +257,7 @@ Partidos(){return `<h1>Partidos</h1><h2>Goles marcados en los últimos 10</h2><d
 Plantilla(){return `<h1>Plantilla</h1><br>${podium()}<div class="pls">${players().sort((a,b)=>b.pj-a.pj).map(q=>`<article class="c"><span class="n">${q.nota||'—'}</span><h3>${esc(q.n)}</h3><small>${esc(q.pos)} · OVR ${q.ovr||'—'}</small><dl>${F.filter(f=>f[0]!='nota').map(([k,t])=>`<dt>${t}<dd>${q[k]}`).join('')}${q.pc?`<dt>Porterías a cero<dd>${q.pc}`:''}</dl></article>`).join('')}</div>${note}`},
 Clasificaciones(){return `<h1>Clasificaciones</h1><p class="m">En medias y porcentajes solo entran jugadores con 10 partidos o más.</p>${F.map(f=>table(...f)).join('')}${note}`},
 Comparador(){const l=players(),sel=i=>`<select data-cmp="${i}" aria-label="Jugador ${i+1}">${l.map(q=>`<option ${q.n==cmp[i]?'selected':''}>${esc(q.n)}</option>`).join('')}</select>`,[a,b]=cmp.map(n=>l.find(q=>q.n==n)||l[0]),hi=(x,y)=>x>y?'style="color:var(--y)"':'';
-return `<h1>Comparador</h1><p>${sel(0)} contra ${sel(1)}</p><table><tr><th>${esc(a.n)}<th>Dato<th>${esc(b.n)}</tr>${F.map(([k,t])=>`<tr><td class="n sc" ${hi(a[k],b[k])}>${a[k]}<td>${t}<td class="n sc" ${hi(b[k],a[k])}>${b[k]}</tr>`).join('')}</table>${note}`},
+return `<h1>Comparador</h1><div class="compare-selectors"><label>Jugador 1${sel(0)}</label><span class="compare-versus">VS</span><label>Jugador 2${sel(1)}</label></div><div class="compare-table-wrap"><table><tr><th>${esc(a.n)}<th>Dato<th>${esc(b.n)}</tr>${F.map(([k,t])=>`<tr><td class="n sc" ${hi(a[k],b[k])}>${a[k]}<td>${t}<td class="n sc" ${hi(b[k],a[k])}>${b[k]}</tr>`).join('')}</table></div>${note}`},
 Récords(){const a=all(),max=f=>[...a].sort((x,y)=>f(y)-f(x))[0];let best=0,c=0;a.forEach(x=>{c=res(x)=='V'?c+1:0;best=Math.max(best,c)});
 return `<h1>Récords</h1><p class="m">Calculados sobre los partidos del historial disponible.</p><h2>Mayor goleada</h2>${match(max(x=>x.gf-x.gc))}<h2>Partido con más goles</h2>${match(max(x=>x.gf+x.gc))}<div class="grid">${card(best,'Victorias seguidas')}${card(a.filter(x=>!x.gc).length,'Porterías a cero')}</div>`},
 "Rivales"(){return rivalStats()},
