@@ -139,6 +139,18 @@
 .alberti-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #3b310b;background:linear-gradient(100deg,#211b08,#101010)}
 .alberti-board-head h2{margin:5px 0 0;border:0;padding:0}.alberti-live{font-size:.68rem;letter-spacing:1px;color:var(--y);font-weight:800;white-space:nowrap}
 #alberti-comments{padding:18px;min-height:180px}#alberti-comments .utterances{max-width:100%}.alberti-foot{font-size:.82rem;line-height:1.6}
+/* Muro Alberti: formulario y mensajes Firebase */
+.alberti-form{display:grid;gap:8px;padding:16px;margin:0 0 18px;border:1px solid #3c330b;border-radius:9px;background:#111}
+.alberti-form label{margin-top:5px;color:var(--y);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+.alberti-form input,.alberti-form textarea{width:100%;max-width:100%;background:#080808;color:#fff;border:1px solid #51420b;border-radius:6px;padding:11px;font:inherit;resize:vertical}
+.alberti-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.alberti-form-bottom small{color:#aaa}
+#alberti-feed{display:grid;gap:10px}
+.alberti-post{padding:13px 15px;border:1px solid #333;border-left:3px solid var(--y);border-radius:7px;background:#101010;overflow-wrap:anywhere}
+.alberti-post-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.alberti-post-head strong{color:var(--y)}.alberti-post-head time{font-size:.75rem;color:#888}
+.alberti-post p{margin:0;white-space:pre-wrap}
+
 @media(max-width:600px){.alberti-intro{align-items:flex-start;padding:15px}.alberti-board-head{padding:15px}.alberti-board-head h2{font-size:1.3rem}#alberti-comments{padding:10px}}
 </style><title>Matamoras23 FC</title>
 <meta name="description" content="Web oficial de Matamoras23 FC. Partidos, plantilla, clasificaciones, estadísticas y récords.">
@@ -366,16 +378,101 @@ Clasificaciones(){return `<div class="ranking-hero"><span class="ranking-kicker"
 Rendimiento(){const a=all(),recent=a.slice(0,10),t=totals(),ps=players().filter(p=>p.pj>0),wins=recent.filter(x=>res(x)==='V').length,draws=recent.filter(x=>res(x)==='E').length,losses=recent.filter(x=>res(x)==='D').length,gf=recent.reduce((n,x)=>n+(+x.gf||0),0),gc=recent.reduce((n,x)=>n+(+x.gc||0),0),clean=recent.filter(x=>+x.gc===0).length,top=[...ps].sort((x,y)=>y.ga-x.ga)[0],rated=recent.flatMap(x=>(x.pl||[]).filter(p=>+p.nota>0).map(p=>({...p,rival:x.rival}))).sort((x,y)=>y.nota-x.nota)[0];return `<div class="ranking-hero"><span class="ranking-kicker">MATAMORAS23 FC · INFORME DEL EQUIPO</span><h1>📈 Rendimiento</h1><p>Cómo está compitiendo el equipo en sus últimos partidos.</p></div><div class="grid">${card(recent.length,wins+' victorias en los últimos partidos')}${card(wins+'-'+draws+'-'+losses,'Balance últimos '+recent.length)}${card(gf+'-'+gc,'Goles a favor y en contra')}${card(recent.length?(gf/recent.length).toFixed(1):'—','Goles por partido')}${card(clean,'Partidos sin encajar')}${card(recent.length?Math.round(wins/recent.length*100)+'%':'—','Porcentaje de victorias')}</div><h2>Últimos resultados</h2><div class="form">${recent.map(x=>`<span class="r ${res(x)}" title="${esc(x.rival)} · ${x.gf}-${x.gc}">${res(x)}</span>`).join('')}</div><p class="m">V = victoria · E = empate · D = derrota. El orden va del partido más reciente al más antiguo.</p><div class="pls"><article class="award"><h3>⚽ Jugador más decisivo</h3><div class="winner">${top?esc(top.n):'—'}</div><div class="points">${top?top.ga+' goles + asistencias':'Sin datos'}</div><p class="m">${top?top.goles+' goles · '+top.asist+' asistencias · '+top.pj+' partidos':'Todavía no hay estadísticas suficientes.'}</p></article><article class="award"><h3>⭐ Mejor nota reciente</h3><div class="winner">${rated?esc(rated.n):'—'}</div><div class="points">${rated?(+rated.nota).toFixed(1):'Sin datos'}</div><p class="m">${rated?'Contra '+esc(rated.rival):'EA todavía no ha facilitado notas individuales.'}</p></article></div><p class="m">Este informe se calcula con los últimos 10 partidos disponibles y las estadísticas actuales de la plantilla.</p>`},
 "Rivales"(){return rivalStats()},
 "Rueda de prensa"(){return pressConference()},
-"Insultos a Alberti"(){return `<div class="ranking-hero alberti-hero"><span class="ranking-kicker">MATAMORAS23 FC · DEPARTAMENTO DE VACILE</span><h1>🗣️ Insultos a Alberti</h1><p>El rincón oficial para dejarle una pullita. Todo con humor y sin pasarse de la raya.</p></div><div class="alberti-intro"><div class="alberti-stamp">⚠️</div><div><h2>Atención: Alberti está leyendo</h2><p>Escribe tu mejor vacile futbolero, un apodo absurdo o una crítica táctica totalmente innecesaria. Los mensajes serán públicos para todos los visitantes.</p></div></div><div class="alberti-board"><div class="alberti-board-head"><div><span class="ranking-kicker">MURO DE LA VERGÜENZA</span><h2>El vestuario no olvida</h2></div><span class="alberti-live">● ABIERTO</span></div><div id="alberti-comments"><p class="m">Cargando el muro de mensajes…</p></div></div><p class="m alberti-foot">Normas del vestuario: vaciles sí; amenazas, datos personales y ataques discriminatorios no. Para publicar necesitas una cuenta de GitHub.</p>`},
+"Insultos a Alberti"(){return `<div class="ranking-hero alberti-hero"><span class="ranking-kicker">MATAMORAS23 FC · DEPARTAMENTO DE VACILE</span><h1>🗣️ Insultos a Alberti</h1><p>El rincón oficial para dejarle una pullita. Todo con humor y sin pasarse de la raya.</p></div><div class="alberti-intro"><div class="alberti-stamp">⚠️</div><div><h2>Atención: Alberti está leyendo</h2><p>Escribe tu mejor vacile futbolero, un apodo absurdo o una crítica táctica totalmente innecesaria. Los mensajes serán públicos para todos los visitantes.</p></div></div><div class="alberti-board"><div class="alberti-board-head"><div><span class="ranking-kicker">MURO DE LA VERGÜENZA</span><h2>El vestuario no olvida</h2></div><span class="alberti-live">● ABIERTO</span></div><div id="alberti-comments"><p class="m">Cargando el muro de mensajes…</p></div></div><p class="m alberti-foot">Normas del vestuario: vaciles sí; amenazas, datos personales y ataques discriminatorios no. No necesitas cuenta de GitHub ni registrarte: el muro guarda los mensajes para todos los visitantes.</p>`},
 "Tienda"(){return `<h1>🛍️ Tienda oficial</h1><p class="m">Luce los colores de Matamoras23 FC. Calidad, pasión y orgullo en cada partido.</p><div class="shop-grid"><article class="shop-product" style="display:grid;grid-template-columns:minmax(210px,1fr) minmax(210px,1fr);align-items:center;gap:22px;padding:20px"><div class="shirt-art shirt-photo"><img src="assets/equipacion-oficial.webp?v=20270102" alt="Futbolista con la equipación oficial amarilla y negra de Matamoras23 FC"></div><div><h2 style="margin:0;border:0;padding:0">Equipación oficial</h2><p class="demo-note">Primera equipación completa del Matamoras23 FC.</p><p class="demo-note">Camiseta amarilla con rombos, hombros negros y escudo en el pecho. Pantalón amarillo con dorsal 10 y medias amarillas.</p><div class="price">59,99 €</div><button class="demo-btn" onclick="addDemoShirt()">🛒 Añadir a la bolsa</button><p class="demo-note">Bolsa de demostración: ${demoCart} equipación(es). No se realizan pagos ni pedidos reales.</p></div></article></div>`},
 };
-function mountAlbertiWall(){const host=document.getElementById('alberti-comments');if(!host||host.dataset.loaded)return;host.dataset.loaded='1';const s=document.createElement('script');s.src='https://utteranc.es/client.js';s.async=true;s.crossOrigin='anonymous';s.setAttribute('repo','cirilogeaeduardo/Matamoras23');s.setAttribute('issue-term','Insultos a Alberti');s.setAttribute('theme','github-dark');host.appendChild(s)}
+function mountAlbertiWall(){const host=document.getElementById('alberti-comments');if(!host)return;if(host.dataset.firebaseUi!=='1'){host.dataset.firebaseUi='1';host.innerHTML='<form id="alberti-form" class="alberti-form"><label for="alberti-name">Tu apodo</label><input id="alberti-name" name="name" maxlength="24" placeholder="Ej. El míster" required><label for="alberti-message">Tu vacile</label><textarea id="alberti-message" name="message" maxlength="280" rows="3" placeholder="Escribe aquí tu mensaje (máximo 280 caracteres)..." required></textarea><div class="alberti-form-bottom"><small id="alberti-status">Conectando con el vestuario…</small><button class="btn" type="submit" id="alberti-submit" disabled>Publicar mensaje</button></div></form><div id="alberti-feed" aria-live="polite"><p class="m">Cargando mensajes…</p></div>';}if(window.initAlbertiWall)window.initAlbertiWall()}
 function render(){$('#main').innerHTML=views[view]();$('#nav').querySelectorAll('button').forEach(b=>b.className=b.textContent==view?'on':'');if(view==='Insultos a Alberti')mountAlbertiWall()}
 async function loadLive(){try{const r=await fetch('./data/live.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!data||!Array.isArray(data.matches))return;live=data;nuevos=data.matches.map(x=>({...x,gf:+x.gf||0,gc:+x.gc||0,pl:Array.isArray(x.pl)?x.pl:[]}));render()}catch(e){console.warn('No se pudieron cargar los datos en directo',e)}}
 Object.keys(views).forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{view=v;render();scrollTo(0,0)};$('#nav').append(b)});
 $('#main').onchange=e=>{const i=e.target.dataset.cmp;if(i!=null){cmp[i]=e.target.value;render()}};
 render();
 loadLive();
+</script>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCGDeAwZtX5fAwbWvkplX5RjBV595oX1K0",
+  authDomain: "matamoras-23.firebaseapp.com",
+  projectId: "matamoras-23",
+  storageBucket: "matamoras-23.firebasestorage.app",
+  messagingSenderId: "297141728295",
+  appId: "1:297141728295:web:d7abbdd39187610aa88a02",
+  measurementId: "G-BYL62KQ671"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let ready = false;
+let unsubscribe = null;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showMessages() {
+  const feed = document.getElementById("alberti-feed");
+  if (!feed || unsubscribe) return;
+  const q = query(collection(db, "albertiMessages"), orderBy("createdAt", "desc"), limit(100));
+  unsubscribe = onSnapshot(q, snapshot => {
+    if (!snapshot.size) { feed.innerHTML = '<p class="m">Todavía no hay vaciles. ¡Sé el primero! 😂</p>'; return; }
+    feed.innerHTML = snapshot.docs.map(doc => {
+      const d = doc.data();
+      const date = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleString("es-ES") : "Ahora";
+      return '<article class="alberti-post"><div class="alberti-post-head"><strong>' + escapeHtml(d.name || "Anónimo") + '</strong><time>' + escapeHtml(date) + '</time></div><p>' + escapeHtml(d.message || "") + '</p></article>';
+    }).join("");
+  }, error => {
+    console.error("Firebase muro:", error);
+    feed.innerHTML = '<p class="m">No se han podido cargar los mensajes. Revisa las reglas de Firestore.</p>';
+  });
+}
+async function initAlbertiWall() {
+  const host = document.getElementById("alberti-comments");
+  if (!host) return;
+  showMessages();
+  const status = document.getElementById("alberti-status");
+  const submit = document.getElementById("alberti-submit");
+  const form = document.getElementById("alberti-form");
+  if (!form || form.dataset.bound === "1") return;
+  form.dataset.bound = "1";
+  try {
+    await signInAnonymously(auth);
+    ready = true;
+    if (status) status.textContent = "Listo: puedes publicar sin registrarte.";
+    if (submit) submit.disabled = false;
+  } catch (error) {
+    console.error("Firebase acceso anónimo:", error);
+    if (status) status.textContent = "No se pudo conectar. Comprueba que el acceso Anónimo esté activado en Firebase.";
+  }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!ready) return;
+    const nameInput = form.elements.name;
+    const messageInput = form.elements.message;
+    const name = nameInput.value.trim();
+    const message = messageInput.value.trim();
+    if (!name || !message || name.length > 24 || message.length > 280) return;
+    submit.disabled = true;
+    status.textContent = "Publicando…";
+    try {
+      await addDoc(collection(db, "albertiMessages"), { name, message, createdAt: serverTimestamp() });
+      messageInput.value = "";
+      status.textContent = "¡Publicado! El vestuario ya puede verlo. 😂";
+    } catch (error) {
+      console.error("Firebase publicar:", error);
+      status.textContent = "No se pudo publicar. Comprueba las reglas de Firestore.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+window.initAlbertiWall = initAlbertiWall;
+if (document.getElementById("alberti-comments")) initAlbertiWall();
 </script>
 
 </body></html>
