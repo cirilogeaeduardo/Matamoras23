@@ -114,6 +114,22 @@
 @media(max-width:850px){.ranking-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.ranking-hero{padding:22px 18px}.ranking-head{padding:14px}.ranking-list{padding:4px 11px}.ranking-row{gap:9px;min-height:57px}}
 
+
+/* Sistema visual unificado para todos los apartados estadísticos */
+#main>h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.4px;margin:4px 0 18px}
+#main>h2{font-size:1.35rem;margin:26px 0 12px;padding:0 0 10px;border-bottom:1px solid #3c330b}
+#main>.grid{gap:14px}
+#main>.grid>.c{background:linear-gradient(145deg,#191919,#0b0b0b);border:1px solid #343434;border-top:2px solid #786000;border-radius:10px;padding:17px;box-shadow:0 9px 24px #0005}
+#main>.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+#main>.pls>.c,#main>.pls>.award{margin:0!important;border:1px solid #333;border-top:2px solid #796000;border-radius:10px;background:linear-gradient(145deg,#191919,#0b0b0b);padding:17px;box-shadow:0 9px 24px #0005}
+#main>.match{border:1px solid #303030;border-left:3px solid #756000;border-radius:8px;background:linear-gradient(100deg,#171717,#0c0c0c);padding:13px 15px;margin:9px 0}
+#main>.award{border:1px solid #333;border-top:2px solid #796000;border-radius:10px;background:linear-gradient(145deg,#191919,#0b0b0b);padding:18px;box-shadow:0 9px 24px #0005}
+#main>.chart{height:170px;padding:14px;border:1px solid #333;border-radius:10px;background:linear-gradient(145deg,#171717,#090909)}
+#main>.form{gap:8px}
+#main>.form .r{width:34px;height:34px;border-radius:6px;display:inline-grid;place-items:center;font-weight:900}
+#main .ranking-hero{margin-bottom:20px}
+@media(max-width:700px){#main>h1{font-size:2rem}#main>.pls{grid-template-columns:1fr}#main>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style><title>Matamoras23 FC</title>
 <meta name="description" content="Web oficial de Matamoras23 FC. Partidos, plantilla, clasificaciones, estadísticas y récords.">
 <meta property="og:type" content="website">
@@ -327,7 +343,7 @@ return `<h1>Comparador</h1><div class="compare-selectors"><label>Jugador 1${sel(
 Récords(){const a=all(),max=f=>[...a].sort((x,y)=>f(y)-f(x))[0];let best=0,c=0;a.forEach(x=>{c=res(x)=='V'?c+1:0;best=Math.max(best,c)});
 return `<h1>Récords</h1><p class="m">Calculados sobre los partidos del historial disponible.</p><h2>Mayor goleada</h2>${match(max(x=>x.gf-x.gc))}<h2>Partido con más goles</h2>${match(max(x=>x.gf+x.gc))}<div class="grid">${card(best,'Victorias seguidas')}${card(a.filter(x=>!x.gc).length,'Porterías a cero')}</div>`},
 "Rivales"(){return rivalStats()},
-"Rueda de prensa"(){return pressConference()},};
+};
 function render(){$('#main').innerHTML=views[view]();$('#nav').querySelectorAll('button').forEach(b=>b.className=b.textContent==view?'on':'')}
 async function loadLive(){try{const r=await fetch('./data/live.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const data=await r.json();if(!data||!Array.isArray(data.matches))return;live=data;nuevos=data.matches.map(x=>({...x,gf:+x.gf||0,gc:+x.gc||0,pl:Array.isArray(x.pl)?x.pl:[]}));render()}catch(e){console.warn('No se pudieron cargar los datos en directo',e)}}
 Object.keys(views).forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{view=v;render();scrollTo(0,0)};$('#nav').append(b)});
