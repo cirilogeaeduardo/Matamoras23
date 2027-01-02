@@ -416,10 +416,11 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function showMessages() {
-  const feed = document.getElementById("alberti-feed");
-  if (!feed || unsubscribe) return;
+  if (!document.getElementById("alberti-feed") || unsubscribe) return;
   const q = query(collection(db, "albertiMessages"), orderBy("createdAt", "desc"), limit(100));
   unsubscribe = onSnapshot(q, snapshot => {
+    const feed = document.getElementById("alberti-feed");
+    if (!feed) return;
     if (!snapshot.size) { feed.innerHTML = '<p class="m">Todavía no hay vaciles. ¡Sé el primero! 😂</p>'; return; }
     feed.innerHTML = snapshot.docs.map(doc => {
       const d = doc.data();
