@@ -85,6 +85,35 @@
 }
 
 
+
+/* Clasificaciones: presentación editorial de club */
+.ranking-hero{position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);margin:0 0 24px;border:1px solid #3c330b;border-radius:12px;background:radial-gradient(ellipse at 85% 20%,#57450055,transparent 42%),linear-gradient(115deg,#171717,#080808 72%);box-shadow:0 14px 36px #0007}
+.ranking-hero:after{content:"23";position:absolute;right:24px;bottom:-48px;font:900 clamp(7rem,18vw,13rem)/1 'Barlow Condensed',Impact,sans-serif;color:#ffd4000b;pointer-events:none}
+.ranking-hero h1{margin:8px 0 5px;font-size:clamp(2.5rem,5vw,4rem)}
+.ranking-hero p{margin:0;color:#aaa;font-size:1rem}
+.ranking-kicker{font-size:.68rem;letter-spacing:2px;font-weight:800;color:var(--y)}
+.ranking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ranking-panel{min-width:0;overflow:hidden;border:1px solid #333;border-radius:10px;background:linear-gradient(145deg,#171717,#0b0b0b);box-shadow:0 10px 26px #0005}
+.ranking-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px 14px;border-bottom:1px solid #38300d;background:linear-gradient(100deg,#211b08,#111)}
+.ranking-head h2{margin:4px 0 3px;padding:0;border:0;font-size:1.55rem}
+.ranking-head p{margin:0;color:#888;font-size:.78rem}
+.ranking-total{flex:none;color:var(--y);font:800 1.65rem 'Barlow Condensed',sans-serif;text-align:center}
+.ranking-total small{display:block;color:#777;font:700 .58rem Barlow,sans-serif;letter-spacing:1px}
+.ranking-list{padding:5px 14px}
+.ranking-row{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 4px;border-bottom:1px solid #ffffff0d}
+.ranking-row:last-child{border-bottom:0}
+.ranking-position{width:29px;flex:none;color:#777;font:800 1.05rem 'Barlow Condensed',sans-serif}
+.ranking-first .ranking-position{color:var(--y)}
+.ranking-player{min-width:0;flex:1}
+.ranking-player b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.94rem}
+.ranking-player small,.ranking-value small{display:block;margin-top:3px;color:#777;font-size:.7rem}
+.ranking-value{text-align:right;flex:none;min-width:46px}
+.ranking-value strong{display:block;color:#eee;font:800 1.5rem 'Barlow Condensed',sans-serif}
+.ranking-first .ranking-value strong{color:var(--y);font-size:1.75rem}
+.ranking-crown{color:var(--y);font-size:.95rem}
+@media(max-width:850px){.ranking-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.ranking-hero{padding:22px 18px}.ranking-head{padding:14px}.ranking-list{padding:4px 11px}.ranking-row{gap:9px;min-height:57px}}
+
 </style><title>Matamoras23 FC</title>
 <meta name="description" content="Web oficial de Matamoras23 FC. Partidos, plantilla, clasificaciones, estadísticas y récords.">
 <meta property="og:type" content="website">
@@ -217,7 +246,7 @@ return Object.values(o).map(q=>({...q,ga:q.goles+q.asist,nota:q.cn?+(q.sum/q.cn)
 const card=(v,l)=>`<div class="c"><span class="n">${esc(v)}</span><small>${l}</small></div>`;
 const match=(x,del)=>`<div class="match"><span class="r ${res(x)}">${res(x)}</span><div><b>${esc(x.rival)}</b><div class="m">${(x.pl||[]).filter(p=>+p.goles>0).map(p=>`⚽ ${esc(p.n)} (${+p.goles})`).join(' ')}${(x.pl||[]).filter(p=>+p.asist>0).map(p=>` 🎯 ${esc(p.n)} (${+p.asist})`).join(' ')}${x.mvp?' ⭐ MVP: '+esc(x.mvp):''}</div></div><span class="n sc ${res(x)}">${+x.gf}-${+x.gc}</span></div>`;
 const F=[['pj','Partidos'],['goles','Goles'],['asist','Asistencias'],['ga','Goles + asistencias'],['mvp','Jugador del partido'],['nota','Nota media'],['gpp','Goles por partido'],['app','Asistencias por partido'],['vic','% victorias'],['pase','% pases'],['tiro','% tiro']];
-const table=(k,t)=>{const min=['nota','gpp','app','vic','pase','tiro'].includes(k)?10:1,l=players().filter(q=>q.pj>=min).sort((a,b)=>b[k]-a[k]);return `<h2>${t}</h2>${l.map((q,i)=>`<div>${i+1}. ${esc(q.n)} <b>${q[k]}</b><div class="bar" style="width:${q[k]/(l[0]?.[k]||1)*100}%"></div></div>`).join('')}`};
+const table=(k,t)=>{const min=['nota','gpp','app','vic','pase','tiro'].includes(k)?10:1,l=players().filter(q=>q.pj>=min).sort((a,b)=>(+b[k]||0)-(+a[k]||0));if(!l.length)return '';const top=+l[0][k]||0;return `<section class="ranking-panel"><header class="ranking-head"><div><span class="ranking-kicker">RANKING DEL CLUB</span><h2>${t}</h2><p>${min>1?'Jugadores con 10 partidos o más':'Todos los jugadores con datos'}</p></div><span class="ranking-total">${l.length} <small>JUG.</small></span></header><div class="ranking-list">${l.map((q,i)=>`<article class="ranking-row ${i===0?'ranking-first':''}"><span class="ranking-position">${String(i+1).padStart(2,'0')}</span><div class="ranking-player"><b>${esc(q.n)}</b><small>${esc(q.pos||'Jugador')} · ${q.pj||0} PJ</small></div><div class="ranking-value"><strong>${q[k]??0}</strong><small>${t}</small></div>${i===0?'<span class="ranking-crown">★</span>':''}</article>`).join('')}</div></section>`};
 const note='<p class="m">Totales históricos según vuestras capturas, más los partidos que se vayan actualizando. Los porcentajes de pase y tiro son solo los importados.</p>';
 const podium=()=>`<div class="pod">${players().sort((a,b)=>b.goles-a.goles).slice(0,3).map(q=>`<div class="card"><span class="n">${q.goles}</span>goles<br><b>${esc(q.n)}</b><br>${q.mvp} veces jugador del partido</div>`).join('')}</div>`;
 function mvpAward(days,label){
@@ -292,7 +321,7 @@ ${mvpPanel()}
 `},
 Partidos(){return `<h1>Partidos</h1><h2>Goles marcados en los últimos 10</h2><div class="chart">${all().slice(0,10).reverse().map(x=>`<i style="height:${Math.min(100,x.gf*15)}%" title="${esc(x.rival)}: ${+x.gf}"></i>`).join('')}</div><h2>Historial disponible</h2>${all().map(x=>match(x,1)).join('')}`},
 Plantilla(){return `<h1>Plantilla</h1><br>${podium()}<div class="pls">${players().sort((a,b)=>b.pj-a.pj).map(q=>`<article class="c"><span class="n">${q.nota||'—'}</span><h3>${esc(q.n)}</h3><small>${esc(q.pos)} · OVR ${q.ovr||'—'}</small><dl>${F.filter(f=>f[0]!='nota').map(([k,t])=>`<dt>${t}<dd>${q[k]}`).join('')}${q.pc?`<dt>Porterías a cero<dd>${q.pc}`:''}</dl></article>`).join('')}</div>${note}`},
-Clasificaciones(){return `<h1>Clasificaciones</h1><p class="m">En medias y porcentajes solo entran jugadores con 10 partidos o más.</p>${F.map(f=>table(...f)).join('')}${note}`},
+Clasificaciones(){return `<div class="ranking-hero"><span class="ranking-kicker">MATAMORAS23 FC · ESTADÍSTICAS</span><h1>Clasificaciones</h1><p>Los líderes del equipo, categoría por categoría.</p></div><div class="ranking-grid">${F.map(f=>table(...f)).join('')}</div>${note}`},
 Comparador(){const l=players(),sel=i=>`<select data-cmp="${i}" aria-label="Jugador ${i+1}">${l.map(q=>`<option ${q.n==cmp[i]?'selected':''}>${esc(q.n)}</option>`).join('')}</select>`,[a,b]=cmp.map(n=>l.find(q=>q.n==n)||l[0]),hi=(x,y)=>x>y?'style="color:var(--y)"':'';
 return `<h1>Comparador</h1><div class="compare-selectors"><label>Jugador 1${sel(0)}</label><span class="compare-versus">VS</span><label>Jugador 2${sel(1)}</label></div><div class="compare-table-wrap"><table><tr><th>${esc(a.n)}<th>Dato<th>${esc(b.n)}</tr>${F.map(([k,t])=>`<tr><td class="n sc" ${hi(a[k],b[k])}>${a[k]}<td>${t}<td class="n sc" ${hi(b[k],a[k])}>${b[k]}</tr>`).join('')}</table></div>${note}`},
 Récords(){const a=all(),max=f=>[...a].sort((x,y)=>f(y)-f(x))[0];let best=0,c=0;a.forEach(x=>{c=res(x)=='V'?c+1:0;best=Math.max(best,c)});
